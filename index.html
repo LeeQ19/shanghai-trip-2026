@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상하이 3박 4일 가이드</title>
+<style>
+:root{
+  --y:#FFF673; --y2:#FFFBC2; --k:#111111; --w:#FFFFFF; --g:#5b5b52; --line:#111111;
+  --ok:#1f8a4c; --warn:#c2410c; --soft:#f6f4e4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--y);color:var(--k);
+  font-family:"Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  line-height:1.6;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{padding:40px 0 28px;position:relative;overflow:hidden}
+.hero .tag{display:inline-block;background:var(--k);color:var(--w);padding:6px 16px;font-size:18px;transform:rotate(-2deg);margin-bottom:14px}
+.hero h1{margin:0;font-size:clamp(34px,7vw,64px);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.hero h1 mark{background:var(--k);color:var(--y);padding:0 .18em}
+.hero p{margin:14px 0 0;font-size:17px;max-width:60ch}
+.dday{position:absolute;right:16px;top:32px;width:150px;height:150px;border-radius:50%;background:var(--k);color:var(--y);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.dday b{font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums}
+.dday span{font-size:13px;color:var(--w)}
+@media(max-width:720px){.dday{position:static;width:auto;height:auto;border-radius:0;flex-direction:row;gap:10px;padding:8px 14px;margin-top:16px;display:inline-flex}.dday b{font-size:24px}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--k)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--w);text-decoration:none;padding:13px 14px;font-size:15px;white-space:nowrap;font-weight:600}
+nav a:hover,nav a:focus-visible{color:var(--k);background:var(--y);outline:none}
+
+/* frame box with corner handles (card-news motif) */
+.box{position:relative;background:var(--w);border:2.5px solid var(--line);padding:22px}
+.box::before,.box::after,.box>.h1::before,.box>.h1::after{content:"";position:absolute;width:13px;height:13px;background:var(--w);border:2.5px solid var(--line)}
+.box::before{left:-8px;top:-8px}.box::after{right:-8px;top:-8px}
+.box>.h1::before{left:-8px;bottom:-8px}.box>.h1::after{right:-8px;bottom:-8px}
+.box>.h1{position:static;margin:0 0 12px;font-size:20px;font-weight:800;line-height:1.3}
+section{padding:34px 0 6px;scroll-margin-top:50px}
+section>h2{font-size:clamp(26px,4.5vw,38px);margin:0 0 6px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+section>h2 mark{background:var(--k);color:var(--y);padding:0 .2em}
+section>.lead{margin:0 0 20px;color:#333;max-width:70ch}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15px}
+.kv dt{font-weight:700;white-space:nowrap}.kv dd{margin:0}
+.big{font-size:26px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.sub{font-size:14px;color:var(--g)}
+.pill{display:inline-block;border:1.5px solid var(--k);border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:700;background:var(--y);white-space:nowrap}
+.pill.k{background:var(--k);color:var(--y)}
+.pill.w{background:var(--w)}
+.note{background:var(--k);color:var(--w);padding:16px 20px;margin-top:22px;font-size:15px}
+.note b{color:var(--y)}
+.warn{border-left:0;background:#fff;border:2.5px dashed var(--warn);padding:14px 18px;margin-top:22px;font-size:15px}
+.warn b{color:var(--warn)}
+ul.clean{margin:0;padding-left:1.1em}ul.clean li{margin:3px 0}
+small.src{color:var(--g);font-size:12.5px}
+
+/* checklist */
+.progress{height:16px;border:2.5px solid var(--k);background:var(--w);margin:6px 0 4px}
+.progress i{display:block;height:100%;background:var(--k);width:0;transition:width .3s}
+.phase-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.phase-tabs button,.day-tabs button{font:inherit;font-weight:700;cursor:pointer;border:2.5px solid var(--k);background:var(--w);color:var(--k);padding:8px 14px;min-height:44px}
+.phase-tabs button[aria-selected=true],.day-tabs button[aria-selected=true]{background:var(--k);color:var(--y)}
+.phase-tabs button small{font-weight:500;opacity:.8;margin-left:4px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{border-bottom:1.5px solid #ddd;padding:12px 0}
+.chk li:last-child{border-bottom:0}
+.chk label{display:flex;gap:12px;cursor:pointer;align-items:flex-start}
+.chk input{appearance:none;-webkit-appearance:none;flex:0 0 26px;width:26px;height:26px;border:2.5px solid var(--k);border-radius:7px;background:var(--w);margin:1px 0 0;cursor:pointer;position:relative}
+.chk input:checked{background:var(--k)}
+.chk input:checked::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid var(--w);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chk input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.chk .t{font-weight:700}
+.chk .d{display:block;font-size:14.5px;color:#333;font-weight:400}
+.chk li.done .t{text-decoration:line-through;opacity:.5}
+.chk li.done .d{opacity:.5}
+.who{float:right;margin-left:8px}
+.reset{font:inherit;font-size:13px;background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px 0;color:var(--g)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1.5px solid #ddd;vertical-align:top}
+.tbl th{background:var(--k);color:var(--y);font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+
+/* itinerary */
+.day-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:0 0 18px;position:relative}
+.tl li::before{content:"";position:absolute;left:69px;top:8px;bottom:-8px;border-left:2.5px dotted var(--k)}
+.tl li:last-child::before{display:none}
+.tl time{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;padding-top:1px}
+.tl .c{padding-left:20px;position:relative}
+.tl .c::before{content:"";position:absolute;left:-2px;top:6px;width:13px;height:13px;background:var(--y);border:2.5px solid var(--k)}
+.tl .c b{display:block;font-size:17px}
+.tl .c span{font-size:14.5px;color:#333;display:block}
+.tl .c .zh{color:var(--g);font-size:13.5px}
+.dayhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:16px}
+.dayhead h3{margin:0;font-size:24px;font-weight:800}
+.hide{display:none}
+footer{background:var(--k);color:var(--w);margin-top:40px;padding:26px 0;font-size:13.5px}
+footer a{color:var(--y)}
+footer ul{margin:6px 0 0;padding-left:1.1em;columns:2;column-gap:32px}
+@media(max-width:720px){footer ul{columns:1}.tl li{grid-template-columns:52px 1fr}.tl li::before{left:57px}}
+@media print{nav{position:static}.hide{display:block!important}.phase-tabs,.day-tabs,.reset{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">귀찮은 남자 넷의 느긋한</span>
+    <h1>상하이 <mark>3박 4일</mark><br>가이드 대시보드</h1>
+    <p>2026.12.20(일) – 12.23(수) · 대학 동기 4명 · 전원 중국 첫 방문<br>
+    컨셉: <b>하루 2~3곳만, 늦게 나가고, 밤엔 숙소에서 캔맥주.</b></p>
+    <div class="dday" aria-live="polite"><b id="dday">D-?</b><span id="ddaySub">출발까지</span></div>
+  </div>
+</header>
+
+<nav aria-label="섹션 이동"><div class="wrap">
+  <a href="#summary">한눈에</a><a href="#check">체크리스트</a><a href="#net">통신·SNS</a><a href="#apps">앱</a>
+  <a href="#pack">챙길 물건</a><a href="#plan">일정</a><a href="#extra">외곽 옵션</a><a href="#tips">현지 팁</a><a href="#sos">비상</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ===== SUMMARY ===== -->
+<section id="summary">
+  <h2>확정된 것 <mark>한눈에</mark></h2>
+  <p class="lead">항공·숙소는 예약 완료. 아래 시간만 지키면 됩니다. (시간은 모두 현지 시각, 중국은 한국보다 1시간 느림)</p>
+  <div class="grid g3">
+    <div class="box"><div class="h1">가는 편 · 12/20 (일)</div>
+      <div class="big">ICN 09:05 → PVG 10:05</div>
+      <div class="sub">비행 약 2시간 · 인천공항 <b>06:30 집합</b> 권장</div>
+    </div>
+    <div class="box"><div class="h1">오는 편 · 12/23 (수)</div>
+      <div class="big">PVG 13:10 → ICN 16:00</div>
+      <div class="sub">숙소 <b>09:00 출발</b> → 푸동공항 10:10 도착 목표</div>
+    </div>
+    <div class="box"><div class="h1">숙소 · 3박</div>
+      <div class="big" style="font-size:21px">상하이 번드 이완 호텔</div>
+      <div class="sub">황푸구 · 체크인 12/20 <b>14:00–20:00</b><br>지하철 2·10호선 난징동루역 바로 앞 (예약 사이트 기준)</div>
+    </div>
+  </div>
+  <div class="warn"><b>숙소에 미리 확인할 것 4가지</b> — 예약 사이트 정보상 이 숙소는 건물 3층의 <b>민박(民宿)형</b>이고 "엘리베이터 없음" 후기가 있습니다. 예약 앱 메시지로 ① 외국인 투숙 가능 + <b>주숙등기(외국인 숙박 신고)를 숙소가 처리하는지</b> ② 체크인 전(12~14시) 짐 보관 ③ 체크인 마감 20시 이후 대응 ④ 엘리베이터 유무를 물어보세요. 주소(예약 사이트 기준): <b>河南中路521号 3楼</b> — 최종 주소는 예약 확인서를 따르세요.</div>
+</section>
+
+<!-- ===== CHECKLIST ===== -->
+<section id="check">
+  <h2>날짜별 <mark>체크리스트</mark></h2>
+  <p class="lead">체크 상태는 이 브라우저에 저장됩니다. 각자 폰에서 열어 본인 것만 체크하세요.</p>
+  <div class="box"><div class="h1">진행률 <span id="pct" class="pill k">0%</span></div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+    <div class="phase-tabs" role="tablist" id="phaseTabs"></div>
+    <ul class="chk" id="chk"></ul>
+    <button class="reset" id="reset" type="button">체크 전체 초기화</button>
+  </div>
+</section>
+
+<!-- ===== NETWORK ===== -->
+<section id="net">
+  <h2>통신 · <mark>SNS 접속</mark></h2>
+  <p class="lead">중국 통신망과 현지 와이파이에서는 카카오톡(불안정)·인스타그램·유튜브·구글·일부 네이버 서비스가 막힙니다. <b>한국 통신사 로밍</b>과 <b>해외망 경유 eSIM/유심</b>은 그대로 접속됩니다. 우리 팀은 두 방식이 섞여 있으니 아래를 참고하세요.</p>
+  <div class="grid g2">
+    <div class="box"><div class="h1">eSIM / 유심 조</div>
+      <ul class="clean">
+        <li>상품 설명에 <b>"VPN 불필요 / 카카오톡·인스타·구글 사용 가능"</b>(홍콩·마카오 등 해외망 로밍형)이 적힌 것만 구매. "중국 현지망" 상품은 SNS가 막힙니다.</li>
+        <li>4일(12/20–23) · 하루 1~2GB 이상이면 충분. 지도·번역·결제가 전부 데이터라 무제한(저속 전환)형이 마음 편합니다.</li>
+        <li><b>eSIM 추천</b> (전원 지원 기기): 유심 갈아 끼울 필요 없이 한국 번호를 그대로 살려둘 수 있습니다.</li>
+        <li>출국 전날 QR로 <b>설치만</b> 해두고, 착륙 후 회선을 켜고 "데이터 로밍 ON".</li>
+        <li><b>한국 회선은 끄지 말고</b> "데이터 로밍만 OFF" — 알리페이·카드사 인증 문자를 받아야 합니다. (문자 수신은 보통 무료, 통신사 확인)</li>
+      </ul>
+    </div>
+    <div class="box"><div class="h1">로밍 조</div>
+      <ul class="clean">
+        <li>출국 전 통신사 앱에서 <b>중국 포함 로밍 요금제</b> 가입 (기간형/데이터형). 시작 시각을 12/20 오전으로.</li>
+        <li>한국 번호 그대로라 인증 문자·전화 수신이 가장 편합니다.</li>
+        <li>SNS·구글 모두 접속 가능. 속도는 eSIM과 비슷합니다.</li>
+        <li>데이터 용량이 작다면 지도·결제만 쓰고 영상은 숙소에서.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>공통 주의</b> — 숙소·카페 <b>와이파이에 연결하는 순간 SNS가 다시 막힙니다.</b> 카톡이 안 오면 와이파이를 끄세요. 숙소에서 넷플릭스·유튜브를 볼 계획이면 로밍/eSIM 데이터를 핫스팟으로 나눠 쓰는 게 간단합니다. 단톡방이 끊길 때를 대비해 4명 모두 <b>위챗 친구 추가 + 단체방</b>을 하나 만들어 두면 안전합니다.</div>
+</section>
+
+<!-- ===== APPS ===== -->
+<section id="apps">
+  <h2>상하이에서 쓸 <mark>앱</mark></h2>
+  <p class="lead">중국은 현금·해외카드가 잘 안 통하고 QR 결제가 기본입니다. <b>한국에서 가입·카드 등록까지 끝내고</b> 가세요. 현지에서 인증이 막히면 답이 없습니다.</p>
+  <div class="box scroll"><div class="h1">설치 목록</div>
+    <table class="tbl">
+      <thead><tr><th>앱</th><th>용도</th><th>한국에서 해둘 것</th><th>대상</th></tr></thead>
+      <tbody>
+        <tr><td><b>알리페이</b><br><span class="sub">Alipay · 支付宝</span></td><td>결제(QR), 지하철 탑승 QR, 디디 호출, 번역 — 이것 하나로 대부분 해결</td><td>가입 → 여권 실명인증 → 해외 발급 카드(Visa/Master) 등록. 한국어 설정 가능</td><td><span class="pill k">전원 필수</span></td></tr>
+        <tr><td><b>위챗</b><br><span class="sub">WeChat · 微信</span></td><td>알리페이가 안 되는 가게의 백업 결제, 식당 QR 주문, 일행 연락</td><td>가입(기존 사용자 인증을 요구할 수 있음) → 위챗페이 카드 등록</td><td><span class="pill">2명 이상</span></td></tr>
+        <tr><td><b>고덕지도</b><br><span class="sub">Amap · 高德地图</span></td><td>길찾기·지하철 환승. 구글맵은 중국에서 위치가 어긋납니다</td><td>설치 후 영어 모드 확인. 아이폰은 기본 <b>애플 지도</b>도 잘 맞습니다</td><td><span class="pill k">전원</span></td></tr>
+        <tr><td><b>디디</b><br><span class="sub">DiDi · 滴滴</span></td><td>택시 호출. 목적지를 지도에서 찍으니 말이 필요 없습니다</td><td>별도 앱 없이 <b>알리페이 안 미니앱</b>으로 사용 가능. 4인은 6인승(商务/6座) 선택</td><td><span class="pill">호출 담당 2명</span></td></tr>
+        <tr><td><b>파파고</b></td><td>메뉴판 사진 번역, 음성 대화 번역</td><td>중국어 오프라인 언어팩 다운로드</td><td><span class="pill k">전원</span></td></tr>
+        <tr><td><b>따종디엔핑</b><br><span class="sub">大众点评</span></td><td>현지 맛집 평점·대기 줄 확인 (선택)</td><td>중국어 앱이라 사진·별점 위주로만 활용</td><td><span class="pill w">선택</span></td></tr>
+        <tr><td><b>트립닷컴</b></td><td>숙소 예약 확인·메시지, 전망대·유람선 티켓 구매</td><td>예약 확인서 화면 캡처</td><td><span class="pill">예약자</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note"><b>결제 팁</b> — 알리페이는 충전식이 아니라 등록 카드에서 바로 빠집니다. 200위안 이하 결제는 수수료가 없고, 초과분은 3% 수수료가 붙는 것으로 안내됩니다(변동 가능). 결제가 한 사람에게 몰리면 한도·오류로 막힐 수 있으니 <b>4명 모두 결제 가능 상태</b>로 만들어 두세요.</div>
+</section>
+
+<!-- ===== PACK ===== -->
+<section id="pack">
+  <h2>챙겨갈 <mark>물건</mark></h2>
+  <p class="lead">웬만한 건 현지 편의점·마트에 다 있습니다. 아래는 <b>현지에서 구하기 번거롭거나 없으면 곤란한 것</b> 위주입니다.</p>
+  <div class="grid g3">
+    <div class="box"><div class="h1">없으면 여행이 멈추는 것</div>
+      <ul class="clean"><li>여권 (잔여 유효기간 6개월 이상 권장)</li><li>스마트폰 + 충전 케이블</li><li>해외결제 카드 2장 이상 (알리페이에 등록한 카드 포함)</li><li>보조배터리 — 폰이 지갑·지도·통역</li><li>위안화 현금 소액 (팀 전체 1,000위안 안팎, 비상용)</li></ul>
+    </div>
+    <div class="box"><div class="h1">현지에서 구하기 어려운 것</div>
+      <ul class="clean"><li><b>상비약</b>: 지사제·소화제·감기약·진통제·밴드 (약국 소통이 어렵습니다)</li><li>숙취해소제 (매일 밤 캔맥주 대비)</li><li>개인 처방약</li><li>렌즈 용품·면도기 등 쓰던 브랜드 제품</li><li>한국 간식·컵라면·김 (첫날 밤 안주로)</li></ul>
+    </div>
+    <div class="box"><div class="h1">12월 상하이 맞춤</div>
+      <ul class="clean"><li>패딩 또는 방풍 외투 + 얇은 옷 여러 겹 (평균 4~11℃, 습해서 체감은 더 춥습니다)</li><li>핫팩·목도리·장갑 — 와이탄 강바람이 셉니다</li><li>실내용 편한 옷·슬리퍼 (숙소 수다 타임용)</li><li>마스크 (겨울철 미세먼지·안개)</li><li>접이식 우산</li></ul>
+    </div>
+    <div class="box"><div class="h1">있으면 편한 것</div>
+      <ul class="clean"><li><b>멀티탭 1개</b> — 4명이 한 방에서 충전</li><li>휴대용 티슈·물티슈 (화장실·식당에 휴지가 없는 경우가 있음)</li><li>여권 사본·증명사진 1장</li><li>작은 크로스백 (여권을 매일 들고 다녀야 함)</li><li>돼지코 어댑터: 중국은 220V이고 한국 플러그가 대체로 맞지만, 헐거울 때를 대비해 1개</li></ul>
+    </div>
+    <div class="box"><div class="h1">보조배터리 규정</div>
+      <ul class="clean"><li>위탁 수하물 금지, <b>기내 휴대만</b></li><li>100Wh(약 27,000mAh) 이하, <b>용량 표기가 선명한 것</b></li><li>중국은 국내선에서 3C 인증 없는 보조배터리를 금지합니다. 국제선 적용 여부는 안내가 엇갈리므로, 귀국편 압수가 걱정되면 3C 마크 제품을 가져가거나 항공사에 확인하세요.</li></ul>
+    </div>
+    <div class="box"><div class="h1">가져가지 말 것</div>
+      <ul class="clean"><li>과한 짐 — 숙소가 3층 계단일 수 있습니다. 기내용 캐리어 추천</li><li>라이터: 중국 공항 보안검색에서 반입 불가</li><li>정치·종교 관련 인쇄물, 드론</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLAN ===== -->
+<section id="plan">
+  <h2>느긋한 <mark>여행 계획</mark></h2>
+  <p class="lead">원칙: <b>하루 핵심 2~3곳 · 이동은 지하철 2·10호선 또는 디디 · 21~22시엔 숙소 복귀.</b> 숙소가 난징동루역 앞이라 주요 명소가 전부 1~4정거장 안입니다.</p>
+  <div class="box"><div class="h1">일자 선택</div>
+    <div class="day-tabs" role="tablist" id="dayTabs"></div>
+    <div id="dayBody"></div>
+  </div>
+  <div class="warn"><b>요일 주의</b> — <b>예원(豫园)은 월요일 휴무</b>로 안내됩니다. 그래서 12/21(월)은 휴무 영향이 없는 프랑스 조계지·신천지로, 예원은 12/22(화)로 배치했습니다. 운영시간은 방문 전날 한 번 더 확인하세요.</div>
+
+  <div class="grid g2" style="margin-top:22px">
+    <div class="box"><div class="h1">매일 밤 루틴 — 캔맥주 타임</div>
+      <ul class="clean">
+        <li>숙소 주변 편의점: <b>패밀리마트(全家)·로손(罗森)</b>이 골목마다 있습니다. 알리페이 결제.</li>
+        <li>맥주: 칭다오(青岛)·설화(雪花)·하얼빈(哈尔滨), 캔당 5~10위안 선. 편의점 맥주는 상온 진열도 많으니 냉장고 칸에서 고르세요.</li>
+        <li>안주: 매운 라티아오(辣条), 감자칩(오이맛·훠궈맛), 편의점 어묵·찐빵, 컵라면.</li>
+        <li>귀찮으면 <b>배달</b>: 알리페이 안의 어러머(饿了么)로 꼬치·치킨 주문 가능. 주소 입력이 어려우면 숙소 호스트에게 부탁.</li>
+        <li>민박형 숙소이니 밤 10시 이후엔 목소리 볼륨만 조절.</li>
+      </ul>
+    </div>
+    <div class="box"><div class="h1">예상 경비 (1인, 항공·숙소 제외)</div>
+      <dl class="kv">
+        <dt>식비</dt><dd>하루 200~350위안 × 3.5일</dd>
+        <dt>교통</dt><dd>공항 왕복 디디 n분의 1 약 120위안 + 시내 50위안</dd>
+        <dt>입장료</dt><dd>상하이타워 약 180위안, 예원 약 30~40위안, 임시정부 약 20위안</dd>
+        <dt>맥주·간식</dt><dd>하루 40~60위안</dd>
+        <dt>합계</dt><dd><b>약 1,400~2,000위안</b> (쇼핑 제외)</dd>
+      </dl>
+      <p class="sub" style="margin:10px 0 0">금액은 대략적인 추정치입니다. 원화 환산은 출발 전 환율로 계산하세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXTRA ===== -->
+<section id="extra">
+  <h2>외곽, <mark>꼭 가야 할까?</mark></h2>
+  <p class="lead">결론: <b>이번 일정에서는 도심만으로 충분합니다.</b> 실제 관광 가능한 시간이 이틀 반이고, 느긋한 컨셉이면 외곽은 "하나만, 원하면" 수준이 적당합니다.</p>
+  <div class="grid g3">
+    <div class="box"><div class="h1">주자자오 수향마을 <span class="pill k">추천 1순위</span></div>
+      <p style="margin:0 0 8px"><span class="zh sub">朱家角</span> · 운하와 돌다리가 있는 옛 물의 마을. 도심과 전혀 다른 풍경이라 "중국 온 느낌"이 가장 납니다.</p>
+      <ul class="clean"><li>지하철 2호선 → 훙차오역에서 17호선 환승, 편도 약 1시간 20분. 디디는 약 1시간.</li><li>반나절(4~5시간)이면 충분. 마을 입장은 무료, 일부 시설만 유료.</li><li><b>넣는다면 Day 2 오전~오후</b>로 프랑스 조계지를 대체하고, 저녁에 신천지만 들르는 방식.</li></ul>
+    </div>
+    <div class="box"><div class="h1">상하이 디즈니랜드 <span class="pill w">비추천</span></div>
+      <p style="margin:0 0 8px">하루를 통째로 쓰고, 오래 걷고 줄을 서야 합니다. 12월 야외 대기도 춥습니다.</p>
+      <ul class="clean"><li>4명 중 디즈니 팬이 있다면 Day 2 전체를 교체.</li><li>티켓은 여권 정보와 정확히 일치해야 입장됩니다.</li></ul>
+    </div>
+    <div class="box"><div class="h1">쑤저우 당일치기 <span class="pill w">비추천</span></div>
+      <p style="margin:0 0 8px">고속철로 30분이지만 역 이동·실명 발권까지 합치면 하루가 빠듯합니다.</p>
+      <ul class="clean"><li>중국 첫 방문 + 귀찮음 조합에는 난도가 높습니다.</li><li>다음 여행 후보로 남겨두세요.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIPS ===== -->
+<section id="tips">
+  <h2>처음 가는 중국, <mark>현지 팁</mark></h2>
+  <div class="grid g2">
+    <div class="box"><div class="h1">입국 절차 (푸동공항)</div>
+      <ol class="clean" style="padding-left:1.3em">
+        <li><b>온라인 입국신고서</b>: 출발 1~3일 전 국가이민관리국(NIA) 공식 채널에서 무료 작성 → QR 저장. 못 했으면 공항 QR 또는 종이 양식으로도 가능한 것으로 안내됩니다.</li>
+        <li>외국인 심사대에서 지문 채취 → 여권 + QR 제시. "관광, 4일, 호텔" 정도만 답하면 됩니다.</li>
+        <li>귀국 항공권·숙소 예약 확인서를 폰에 저장(오프라인).</li>
+      </ol>
+      <p class="sub" style="margin:10px 0 0">공식 주소: s.nia.gov.cn/ArrivalCardFillingPC · 유료 대행 사이트는 사칭이니 주의</p>
+    </div>
+    <div class="box"><div class="h1">주숙등기 (외국인 숙박 신고)</div>
+      <ul class="clean">
+        <li>외국인은 도착 후 <b>24시간 안에</b> 숙박 신고를 해야 합니다.</li>
+        <li><b>호텔은 체크인 때 여권을 스캔하며 자동 처리</b>합니다. 4명 모두 여권 원본을 제시하세요.</li>
+        <li>민박형 숙소는 호스트가 처리하는지 <b>사전에 확인</b>이 필요합니다. 숙소가 못 해준다면 온라인 자가 신고 또는 관할 파출소 방문으로 직접 해야 합니다 (미신고 시 경고 또는 최대 2,000위안 벌금 규정).</li>
+        <li>체크인 때 "주숙등기 완료됐나요?"(住宿登记办好了吗?)를 한 번 물어보면 끝.</li>
+      </ul>
+    </div>
+    <div class="box"><div class="h1">이동</div>
+      <ul class="clean">
+        <li><b>지하철</b>: 알리페이 → 교통(Transport) → 상하이 지하철 QR 발급. 개찰구에 QR을 찍습니다. 역마다 짐 X-ray 검사가 있습니다.</li>
+        <li><b>디디</b>: 4명이면 지하철과 비용 차이가 작습니다. 시내 대부분 15~40위안. 차량 번호판 끝 4자리를 확인하고 타세요.</li>
+        <li>공항 ↔ 숙소: 디디 6인승 약 200~300위안·50~60분. 자기부상+2호선은 환승과 짐 검사가 번거로워 4인+캐리어에는 비추천.</li>
+        <li>횡단보도에서 전기 오토바이가 소리 없이 지나갑니다. 초록불에도 좌우 확인.</li>
+      </ul>
+    </div>
+    <div class="box"><div class="h1">식당 · 생존 중국어</div>
+      <ul class="clean">
+        <li>테이블 QR을 위챗/알리페이로 스캔해 주문·결제하는 곳이 많습니다. 메뉴는 파파고 이미지 번역.</li>
+        <li>고수 빼주세요: <b>부야오 샹차이</b> (不要香菜)</li>
+        <li>차가운 맥주: <b>빙더 피지우</b> (冰的啤酒) — 말 안 하면 미지근한 게 나옵니다</li>
+        <li>이거 주세요: <b>워 야오 쩌거</b> (我要这个) · 계산: <b>마이단</b> (买单)</li>
+        <li>얼마예요: <b>뚸샤오 치엔</b> (多少钱) · 화장실: <b>처쒀 짜이 날리</b> (厕所在哪里)</li>
+        <li>안 매운 걸로: <b>부야오 라</b> (不要辣)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOS ===== -->
+<section id="sos">
+  <h2>비상 <mark>연락처</mark></h2>
+  <div class="grid g4">
+    <div class="box"><div class="h1">경찰</div><div class="big">110</div></div>
+    <div class="box"><div class="h1">구급</div><div class="big">120</div></div>
+    <div class="box"><div class="h1">영사콜센터 (24시간)</div><div class="big" style="font-size:20px">+82-2-3210-0404</div><div class="sub">카카오톡 "영사콜센터" 채널 상담도 가능</div></div>
+    <div class="box"><div class="h1">주상하이 총영사관</div><div class="big" style="font-size:20px">+86-21-6295-5000</div><div class="sub">대표번호 · 출발 전 홈페이지에서 긴급 연락처 재확인</div></div>
+  </div>
+  <div class="note"><b>여권 분실 시</b> — 가까운 파출소에서 분실 신고 증명 → 총영사관에서 긴급여권 발급. 여권 사진면과 증명사진을 폰·클라우드에 넣어 두면 훨씬 빨라집니다.</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <b>정보 기준일 2026.12.01</b> — 무비자 정책, 입국신고, 운영시간, 요금은 바뀔 수 있습니다. 출발 2~3일 전 공식 공지를 한 번 더 확인하세요.
+  <ul>
+    <li><a href="https://kr.trip.com/guide/info/china-visa-free-period.html">한국인 중국 무비자 30일 안내 (Trip.com)</a></li>
+    <li><a href="https://english.shanghai.gov.cn/en-CustomsImmigration/20251112/c90227e252884a949f2091c37a0818ac.html">온라인 입국신고서 도입 (상하이시)</a></li>
+    <li><a href="https://en.nia.gov.cn/n147418/n147463/c191530/content.html">입국신고서 사칭 사이트 주의 (NIA)</a></li>
+    <li><a href="https://english.shanghai.gov.cn/en-FAQs-TravelinShanghai/20231225/ae178747b46741f8857f6f93ba8c4a6c.html">외국인 임시 숙박 등록 FAQ (상하이시)</a></li>
+    <li><a href="https://www.scmp.com/news/china/diplomacy/article/3368253/china-allows-foreign-visitors-skip-police-stations-register-stay-online">비호텔 숙박 온라인 등록 (SCMP)</a></li>
+    <li><a href="https://uk.trip.com/hotels/shanghai-hotel-detail-109972567/yi-wan-nan-jing-lu-bu-xing-jie-dian-min-su">Shanghai Bund Yiwan Hotel (Trip.com)</a></li>
+    <li><a href="https://www.trip.com/guide/attraction/yu-garden-tickets.html">예원 운영 안내 (Trip.com)</a></li>
+    <li><a href="https://wanderinchina.com/ko/destinations/shanghai/transport/airport/">상하이 공항 교통 가이드</a></li>
+    <li><a href="https://www.trip.com/guide/info/china-power-bank-limit.html">중국 보조배터리 규정 (Trip.com)</a></li>
+    <li><a href="https://www.card-gorilla.com/contents/detail/4045">상하이 결제 방법 (카드고릴라)</a></li>
+  </ul>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+/* ---------- D-day ---------- */
+var dep=new Date(2026,11,20), ret=new Date(2026,11,23), now=new Date();
+var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var diff=Math.round((dep-today)/86400000);
+var dEl=document.getElementById('dday'), sEl=document.getElementById('ddaySub');
+if(diff>0){dEl.textContent='D-'+diff;sEl.textContent='출발까지';}
+else if(today<=ret){dEl.textContent='Day '+(1-diff);sEl.textContent='여행 중';}
+else{dEl.textContent='완료';sEl.textContent='다녀왔습니다';}
+
+/* ---------- Checklist ---------- */
+var PHASES=[
+ {id:'a',name:'지금 ~ D-7',when:'12/1–12/13',items:[
+  ['여권 유효기간 확인','잔여 6개월 이상 권장. 여권 사진면을 찍어 단톡방과 본인 클라우드에 저장.','전원'],
+  ['무비자 조건 확인','한국 일반여권은 관광 목적 30일 무비자(2026.12.31까지 시행으로 안내). 비자는 필요 없습니다. 귀국 항공권만 있으면 됩니다.','전원'],
+  ['숙소에 사전 문의 4가지','① 외국인 투숙·주숙등기 처리 ② 체크인 전 짐 보관 ③ 20시 이후 도착 시 ④ 엘리베이터 유무. 예약 앱 메시지로.','예약자'],
+  ['알리페이 가입 + 여권 인증 + 카드 등록','현지에 가서 하면 인증 문자·심사로 막힐 수 있습니다. 카드의 해외 온라인 결제 차단도 해제.','전원'],
+  ['위챗 가입 + 위챗페이 카드 등록','백업 결제 + 비상 단체방. 가입 시 기존 사용자 인증을 요구하면 주변 위챗 사용자에게 부탁.','2명 이상'],
+  ['통신 방식 결정','SNS 가능한 eSIM/유심을 살 사람, 로밍할 사람 확정. eSIM은 "VPN 불필요" 문구 확인 후 구매.','전원'],
+  ['앱 설치','고덕지도(Amap), 파파고(중국어 오프라인팩), 트립닷컴. 디디는 알리페이 안에 있습니다.','전원'],
+  ['여행자보험 가입','휴대품 파손·도난, 해외 의료비 포함 상품. 1인 1만 원 안팎.','전원'],
+  ['비상용 위안화 환전','팀 전체 1,000위안 정도면 충분. 나머지는 전부 알리페이.','총무'],
+  ['보조배터리 점검','100Wh 이하, 용량 표기 선명한지 확인. 3C 마크가 있으면 가장 안전.','전원'],
+  ['공용 준비물 분담','멀티탭, 상비약 파우치, 숙취해소제, 한국 간식 담당 정하기.','총무']
+ ]},
+ {id:'b',name:'D-3 ~ D-1',when:'12/17–12/19',items:[
+  ['온라인 입국신고서 작성','NIA 공식 사이트·12367 앱·알리페이/위챗 미니프로그램에서 무료. 여권 정보·항공편·숙소 주소 입력 → QR 캡처.','전원'],
+  ['eSIM 설치 / 로밍 가입','eSIM은 QR 설치만 해두고 회선은 꺼둔 채 출발. 로밍은 12/20 오전 시작으로 신청.','전원'],
+  ['항공사 온라인 체크인','좌석 붙여 잡기. 모바일 탑승권 저장.','전원'],
+  ['오프라인 저장 3종','① e티켓 ② 숙소 예약 확인서(중국어 주소 포함) ③ 여권 사진면.','전원'],
+  ['숙소 중국어 주소 캡처','디디 기사에게 보여줄 화면. 예약 확인서의 중국어 주소 + 호스트 연락처.','예약자'],
+  ['상하이 날씨 확인 후 짐 싸기','기내용 캐리어 추천(숙소 계단 가능성). 방풍 외투·핫팩.','전원'],
+  ['알리페이 최종 점검','앱 로그인 유지, 카드 등록 상태, 결제 비밀번호 기억하는지 확인.','전원'],
+  ['인천공항 집합 계획','12/20 06:30 출국장 집합. 공항버스·공항철도 첫차 시간 확인.','전원']
+ ]},
+ {id:'c',name:'출발일',when:'12/20 (일)',items:[
+  ['06:30 인천공항 집합 → 수하물 위탁','보조배터리·라이터는 위탁 금지. 보조배터리는 기내로.','전원'],
+  ['착륙 직후 통신 켜기','eSIM 회선 ON + 데이터 로밍 ON / 로밍 조는 자동 연결 확인. 카톡 되는지 테스트.','전원'],
+  ['입국심사','외국인 줄 → 지문 채취 → 여권 + 입국신고 QR.','전원'],
+  ['공항에서 알리페이 결제 테스트','편의점에서 물 한 병. 여기서 안 되면 일행 카드로 대체하고 숙소에서 해결.','전원'],
+  ['디디 6인승 호출 → 숙소','알리페이 → DiDi → 목적지에 숙소 주소 붙여넣기. 탑승 위치는 터미널 주차장 안내를 따라갑니다.','호출 담당'],
+  ['체크인: 여권 4개 제시','14:00 이후. 주숙등기 처리 여부를 그 자리에서 확인.','전원'],
+  ['숙소 기본 확인','난방(에어컨 온풍), 온수, 와이파이, 콘센트 위치, 가장 가까운 편의점.','전원']
+ ]},
+ {id:'d',name:'여행 중 매일',when:'12/20–12/22',items:[
+  ['여권 원본 들고 나가기','전망대·박물관 등은 실명(여권) 확인 후 입장. 숙소에 두고 오면 낭패.','전원'],
+  ['보조배터리 충전 확인','결제·지도·번역이 전부 폰. 한 명이라도 방전되면 귀찮아집니다.','전원'],
+  ['휴대용 티슈 챙기기','공중화장실·일부 식당에 휴지가 없습니다.','전원'],
+  ['내일 갈 곳 운영 여부 확인','휴무일·예약 필요 여부를 자기 전에 3분만.','당번'],
+  ['숙소 복귀 전 편의점','캔맥주 + 간식. 냉장 칸에서 고르기.','당번']
+ ]},
+ {id:'e',name:'귀국일',when:'12/23 (수)',items:[
+  ['전날 밤 짐 정리','액체류·기념품 술은 위탁 수하물로. 보조배터리는 기내 가방으로.','전원'],
+  ['08:50 디디 예약 호출 → 09:00 출발','출근 시간대라 여유 있게. 6인승이 안 잡히면 일반 차량 2대.','호출 담당'],
+  ['체크아웃 · 분실물 확인','여권, 충전기, 멀티탭, 냉장고 안.','전원'],
+  ['10:10 푸동공항 도착 → 체크인','출발 3시간 전 도착 목표. 출국심사·보안검색 줄이 깁니다.','전원'],
+  ['면세 한도 확인','한국 입국 시 기본 800달러, 술 2병(합계 2L·400달러 이하) 별도.','전원'],
+  ['한국 도착 후 정산','알리페이 결제 내역 캡처로 n분의 1.','총무']
+ ]}
+];
+var KEY='shanghai2026_chk', state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+var cur=0;
+if(diff<=0&&today<=ret){cur=(diff===0)?2:(today.getTime()===ret.getTime()?4:3);}
+else if(diff>0&&diff<=3){cur=1;}
+var tabs=document.getElementById('phaseTabs'), list=document.getElementById('chk');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function total(){var n=0,d=0;PHASES.forEach(function(p){p.items.forEach(function(_,i){n++;if(state[p.id+i])d++;});});return [d,n];}
+function renderTabs(){
+  tabs.textContent='';
+  PHASES.forEach(function(p,idx){
+    var done=p.items.filter(function(_,i){return state[p.id+i];}).length;
+    var b=el('button',null,p.name+' ');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',idx===cur?'true':'false');
+    b.appendChild(el('small',null,done+'/'+p.items.length));
+    b.addEventListener('click',function(){cur=idx;renderTabs();renderList();});
+    tabs.appendChild(b);
+  });
+  var t=total(),pct=Math.round(t[0]/t[1]*100);
+  document.getElementById('pct').textContent=pct+'% ('+t[0]+'/'+t[1]+')';
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pbar').setAttribute('aria-valuenow',pct);
+}
+function renderList(){
+  var p=PHASES[cur];list.textContent='';
+  var head=el('li');head.appendChild(el('span','pill k',p.when));list.appendChild(head);
+  p.items.forEach(function(it,i){
+    var li=el('li',state[p.id+i]?'done':''),lab=el('label'),cb=el('input');
+    cb.type='checkbox';cb.checked=!!state[p.id+i];
+    cb.addEventListener('change',function(){state[p.id+i]=cb.checked;save();li.className=cb.checked?'done':'';renderTabs();});
+    var body=el('span');
+    body.appendChild(el('span','pill who',it[2]));
+    body.appendChild(el('span','t',it[0]));
+    body.appendChild(el('span','d',it[1]));
+    lab.appendChild(cb);lab.appendChild(body);li.appendChild(lab);list.appendChild(li);
+  });
+}
+document.getElementById('reset').addEventListener('click',function(){if(confirm('체크를 모두 지울까요?')){state={};save();renderTabs();renderList();}});
+renderTabs();renderList();
+
+/* ---------- Itinerary ---------- */
+var DAYS=[
+ {tab:'Day 1 · 12/20 일',title:'도착 · 난징동루 · 와이탄 야경',pills:['걷기 약 3km','지하철 0회'],steps:[
+  ['10:05','푸동공항 도착 · 입국','입국심사와 짐 찾기에 약 1시간. 통신 켜고 알리페이 결제 테스트.',''],
+  ['11:30','디디 6인승으로 숙소 이동','약 50~60분, 200~300위안. 숙소가 짐을 맡아주면 먼저 내려놓기.',''],
+  ['12:40','점심: 샤오롱바오 · 성젠(군만두)','난징동루·황허루 일대. 후보: 양스덤플링(小杨生煎), 자자탕바오(佳家汤包).','첫 끼는 실패 없는 만두로'],
+  ['14:00','체크인 · 낮잠','여권 4개 제시 → 주숙등기 확인. 새벽 출발이라 1~2시간 쉬어 갑니다.',''],
+  ['16:30','난징동루 보행가 → 와이탄','숙소에서 걸어서 10분. 일몰이 17시 전후라 해 질 녘과 야경을 한 번에 봅니다.','南京东路步行街 → 外滩'],
+  ['18:30','저녁: 훠궈','하이디라오(海底捞) 등. 주문은 태블릿, 한국어 메뉴가 있는 지점이 많습니다.','대기가 길면 번호표 받고 주변 구경'],
+  ['20:30','편의점 → 숙소 캔맥주','첫날은 일찍 마감.','']
+ ]},
+ {tab:'Day 2 · 12/21 월',title:'프랑스 조계지 산책 · 신천지',pills:['걷기 약 5km','지하철 10호선','예원 휴무일'],steps:[
+  ['10:30','느지막이 출발','난징동루역 10호선 → 상하이도서관역(上海图书馆), 환승 없이 약 15분.',''],
+  ['11:00','우캉루 · 안푸루 산책','우캉맨션(武康大楼) 앞 인증샷 → 플라타너스 가로수길 → 카페에서 한 시간 멍때리기.','武康路 · 安福路'],
+  ['13:00','점심: 상하이 가정식','홍샤오러우(红烧肉, 간장 삼겹 조림), 파기름 비빔면(葱油拌面). 조계지 일대 본방차이(本帮菜) 식당.',''],
+  ['15:00','신천지 · 대한민국 임시정부 유적지','디디 10분 또는 10호선 신천지역. 임시정부는 30분이면 충분, 입장료 약 20위안. 여권 지참.','新天地 · 马当路'],
+  ['16:30','신천지 스쿠먼 골목 구경','옛 석조 주택을 개조한 거리. 연말 장식 구경 겸 수제맥주 한 잔.',''],
+  ['18:30','저녁: 꼬치 또는 광둥식','양꼬치(羊肉串)·마라롱샤 등 술안주형 메뉴 추천.',''],
+  ['20:30','10호선으로 복귀 → 캔맥주','신천지역 → 난징동루역 3정거장.','']
+ ]},
+ {tab:'Day 3 · 12/22 화',title:'예원 · 푸동 전망대 · 마지막 밤',pills:['걷기 약 5km','지하철 2·10호선','전망대는 날씨 보고 결정'],steps:[
+  ['10:30','예원 · 예원상가','10호선 1정거장(위위안역) 또는 도보 15분. 명나라 정원 1시간 + 주변 전통 상가.','豫园 · 입장 마감 16시경'],
+  ['12:00','점심: 난샹만두 또는 상가 먹거리','난샹만두점(南翔馒头店)은 줄이 깁니다. 귀찮으면 상가 2층 식당가로.',''],
+  ['13:30','숙소 복귀 · 휴식','걸어서 15분. 쉬었다가 저녁 일정에 나갑니다.','느긋 포인트'],
+  ['15:30','푸동 루자쭈이로 이동','2호선 1정거장(루자쭈이역). 동방명주·빌딩 숲을 아래에서 구경.','陆家嘴'],
+  ['16:15','상하이타워 전망대','118층. 일몰 30분 전에 올라가 낮·노을·야경을 모두 봅니다. 약 180위안, 여권 지참. 안개가 짙으면 건너뛰고 강변 산책로로.','上海中心大厦'],
+  ['18:30','저녁: 정다광장 또는 IFC몰','식당이 몰려 있어 고르기 쉽습니다. 강 건너 와이탄 야경이 보이는 자리 추천.','正大广场'],
+  ['20:30','마지막 밤 장보기 → 숙소 파티','기념품(바이주 미니어처, 화이트래빗 사탕)도 이때 마트에서.','']
+ ]},
+ {tab:'Day 4 · 12/23 수',title:'체크아웃 · 귀국',pills:['관광 없음','09:00 출발 엄수'],steps:[
+  ['08:00','기상 · 짐 최종 확인','여권, 충전기, 멀티탭, 냉장고.',''],
+  ['08:30','아침: 편의점 또는 길거리 조식','젠빙(煎饼, 중국식 크레페)·더우장(豆浆, 두유)이 숙소 주변에 있으면 도전.',''],
+  ['09:00','디디로 푸동공항 출발','출근 시간 정체 감안 60~70분.',''],
+  ['10:10','공항 도착 · 체크인','출발 3시간 전. 출국심사 후 남는 시간에 면세점.',''],
+  ['13:10','PVG 출발 → 16:00 ICN 도착','수고했습니다. 정산은 단톡방에서.','']
+ ]}
+];
+var dcur=0;
+if(diff<=0&&today<=ret)dcur=Math.min(3,-diff);
+var dt=document.getElementById('dayTabs'), db=document.getElementById('dayBody');
+function renderDays(){
+  dt.textContent='';
+  DAYS.forEach(function(d,i){var b=el('button',null,d.tab);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===dcur?'true':'false');
+    b.addEventListener('click',function(){dcur=i;renderDays();});dt.appendChild(b);});
+  var d=DAYS[dcur];db.textContent='';
+  var hd=el('div','dayhead');hd.appendChild(el('h3',null,d.title));
+  d.pills.forEach(function(p){hd.appendChild(el('span','pill',p));});db.appendChild(hd);
+  var ol=el('ol','tl');
+  d.steps.forEach(function(s){var li=el('li');li.appendChild(el('time',null,s[0]));var c=el('div','c');
+    c.appendChild(el('b',null,s[1]));c.appendChild(el('span',null,s[2]));if(s[3])c.appendChild(el('span','zh',s[3]));
+    li.appendChild(c);ol.appendChild(li);});
+  db.appendChild(ol);
+}
+renderDays();
+})();
+</script>
+</body>
+</html>
